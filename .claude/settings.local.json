@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(winget install *)",
+      "PowerShell(git *)",
+      "PowerShell(git config *)",
+      "PowerShell(if \\(Test-Path \"$env:USERPROFILE\\\\.ssh\\\\id_ed25519.pub\"\\) { Write-Host \"SSH key already exists\"; Get-Content \"$env:USERPROFILE\\\\.ssh\\\\id_ed25519.pub\" } else { Write-Host \"No existing SSH key found\" })",
+      "PowerShell(ssh-keygen *)",
+      "PowerShell(New-Item *)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); ssh -T git@github.com 2>&1 | Out-String)",
+      "PowerShell(ssh-keyscan *)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); ssh -V 2>&1; Write-Host \"---\"; where.exe ssh 2>&1)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); ssh -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1)"
+    ]
+  }
+}

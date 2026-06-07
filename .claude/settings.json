@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "$i=$input|Out-String|ConvertFrom-Json;$d=$i.workspace.current_dir;$m=$i.model.display_name;$r=$i.context_window.remaining_percentage;$e=[char]27;if($r){$f=[math]::Floor($r/100*10);$p=$e+(if($r -gt 50){'[32m'}elseif($r -gt 25){'[33m'}else{'[31m'})+('█'*$f)+$e+'[90m'+('░'*(10-$f))+$e+'[0m';\"$d | $m | $p $r%\"}else{\"$d | $m\"}"
+  }
+}
